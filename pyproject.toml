@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolmcp"
+version = "0.1.0"
+description = "Modular MCP toolkit with web scraping, Microsoft Office ingestion, cross-source comparison, editable drafts, and local report publishing."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0.0,<3.0.0",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "openpyxl>=3.1.2",
+    "python-docx>=1.1.0",
+    "python-pptx>=1.0.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+toolmcp-reporter = "toolmcp.servers.research_reporter.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

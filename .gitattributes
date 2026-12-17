@@ -1,0 +1,13 @@
+# Auto-detect text files and normalize line endings
+* text=auto eol=lf
+
+# Windows scripts use CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary Office documents
+*.xlsx binary
+*.xlsm binary
+*.docx binary
+*.pptx binary
